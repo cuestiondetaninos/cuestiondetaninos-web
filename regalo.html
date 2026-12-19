@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuleta gratis: cómo pedir vino sin quedar mal · Cuestión de Taninos</title>
+<meta name="description" content="Descarga gratis la chuleta de Cuestión de Taninos: cómo leer la carta, qué decir al probar el vino, cuándo devolverlo y cinco frases que siempre funcionan.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .regalo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 56px 0; }
+  .regalo .portada-pdf { width: 100%; max-width: 360px; justify-self: center; border-radius: 8px; box-shadow: 0 18px 50px rgba(0,0,0,.45); transform: rotate(-2deg); background: var(--blanco); color: var(--px); overflow: hidden; }
+  .pp-cab { background: var(--px); color: var(--blanco); display: flex; gap: 14px; align-items: center; padding: 20px; }
+  .pp-cab img { width: 64px; height: 64px; flex: none; }
+  .pp-cab strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; line-height: 1.1; margin-top: 6px; }
+  .pp-et { display: inline-block; background: var(--amontillado); color: var(--px); font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+  .pp-lista { margin: 0; padding: 18px 20px 22px 42px; font-size: .9rem; }
+  .pp-lista li { padding: 6px 0; border-bottom: 1px solid #e4d6bd; }
+  .pp-lista li::marker { color: var(--amontillado); font-weight: 700; }
+  .regalo .etiqueta { display: inline-block; background: var(--amontillado); color: var(--px); font-weight: 700; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .regalo h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; margin: 14px 0 12px; }
+  .regalo .entradilla { color: var(--manzanilla); font-size: 1.1rem; margin: 0 0 18px; }
+  .regalo ul.incluye { padding-left: 20px; margin: 0 0 26px; }
+  .regalo ul.incluye li { margin-bottom: 6px; }
+  .regalo ul.incluye li::marker { color: var(--amontillado); }
+  form.alta { background: var(--px-2); border: 1px solid rgba(181,116,42,.45); border-radius: 14px; padding: 22px; }
+  form.alta label.campo { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+  form.alta input[type=email], form.alta input[type=text] { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--texto-suave); background: var(--blanco); color: var(--px); font: inherit; margin-bottom: 14px; }
+  form.alta .casilla { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; color: var(--texto-suave); margin-bottom: 10px; }
+  form.alta .casilla input { margin-top: 4px; accent-color: var(--amontillado); width: 18px; height: 18px; flex: none; }
+  form.alta .boton { width: 100%; margin-top: 8px; }
+  form.alta .info-rgpd { font-size: .75rem; color: var(--texto-suave); margin: 14px 0 0; line-height: 1.5; }
+  .gracias { display: none; text-align: center; padding: 10px; }
+  .gracias h2 { font-family: "Playfair Display", Georgia, serif; margin-top: 0; }
+  @media (max-width: 760px) {
+    .regalo { grid-template-columns: 1fr; gap: 32px; padding: 32px 0; }
+    .regalo .portada-pdf { max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+<div class="aviso-edad" id="aviso-edad" hidden>
+  <div class="caja">
+    <h2>¿Eres mayor de edad?</h2>
+    <p>Esta web habla de vino. Para entrar tienes que tener 18 años o más.</p>
+    <div class="botones">
+      <button class="boton" id="edad-si">Sí, tengo 18 o más</button>
+      <button class="boton secundario" id="edad-no">No</button>
+    </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><img src="img/logo.png" alt="Logo de Cuestión de Taninos"><span class="nombre">Cuestión de Taninos</span></a>
+    <nav><a href="index.html#vinos">Vinos</a><a href="https://www.youtube.com/@cuestiondetaninos">Vídeos</a><a href="regalo.html">Chuleta gratis</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+
+<section class="regalo">
+  <div class="portada-pdf" role="img" aria-label="Portada de la chuleta «Cómo pedir vino sin quedar mal»">
+    <div class="pp-cab"><img src="img/logo.png" alt=""><div><span class="pp-et">Chuleta gratis</span><strong>Cómo pedir vino sin quedar mal</strong></div></div>
+    <ol class="pp-lista"><li>Lee la carta en 30 segundos</li><li>Pide ayuda con 3 datos</li><li>¿Copa o botella?</li><li>Lo que dice la etiqueta</li><li>Cuando te dan a probar el vino</li><li>Cuándo sí puedes devolverlo</li></ol>
+  </div>
+
+  <div>
+    <span class="etiqueta">Chuleta gratis · PDF</span>
+    <h1>Cómo pedir vino sin quedar mal</h1>
+    <p class="entradilla">Todo lo que necesitas en la mesa de un restaurante, en dos páginas.</p>
+    <ul class="incluye">
+      <li>Cómo leer la carta en 30 segundos.</li>
+      <li>Qué decirle a quien te atiende para que acierte.</li>
+      <li>Qué hacer cuando te dan a probar el vino.</li>
+      <li>Cuándo sí puedes devolver una botella.</li>
+      <li>Cinco frases que siempre funcionan.</li>
+    </ul>
+
+    <!-- Formulario de Kit (cuenta cuestiondetaninos@gmail.com, formulario 10358254). Tras enviarlo, Kit vuelve aquí con ?enviado=1 -->
+    <form class="alta" id="alta" action="https://app.kit.com/forms/10358254/subscriptions" method="post">
+      <label class="campo" for="nombre">Tu nombre <span style="font-weight:400">(opcional)</span></label>
+      <input type="text" id="nombre" name="fields[first_name]" autocomplete="given-name">
+
+      <label class="campo" for="email">Tu email</label>
+      <input type="email" id="email" name="email_address" required autocomplete="email" placeholder="tu@email.com">
+
+      <label class="casilla"><input type="checkbox" required> <span>Tengo 18 años o más.</span></label>
+      <label class="casilla"><input type="checkbox" required> <span>He leído la <a href="legal.html#privacidad">política de privacidad</a> y quiero recibir la chuleta y el correo semanal de Cuestión de Taninos. Me puedo dar de baja cuando quiera.</span></label>
+
+      <button class="boton" type="submit">Quiero la chuleta gratis</button>
+
+      <p class="info-rgpd"><b>Información básica sobre protección de datos.</b> Responsable: el titular de Cuestión de Taninos (ver <a href="legal.html">aviso legal</a>). Finalidad: enviarte la chuleta y un correo semanal sobre vino, que puede incluir enlaces de afiliado. Legitimación: tu consentimiento. Destinatario: Kit (ConvertKit), nuestro proveedor de email. No se ceden datos a terceros. Derechos: acceder, rectificar, suprimir y darte de baja en cualquier momento escribiendo a cuestiondetaninos@gmail.com o desde el enlace de cada correo.</p>
+    </form>
+
+    <div class="gracias" id="gracias">
+      <h2>¡Ya casi está!</h2>
+      <p>Te hemos mandado un correo. Pulsa el botón «Confirmar y descargar la chuleta» y se abrirá al momento. Si no lo ves, mira en Spam o en Promociones.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos, Cuestión de Taninos recibe una pequeña comisión y a ti no te cuesta más.</p>
+    <p>El vino solo se disfruta con moderación. No compartir con menores de 18 años.</p>
+    <p><a href="legal.html">Aviso legal y privacidad</a><a href="https://www.youtube.com/@cuestiondetaninos">YouTube</a><a href="https://www.instagram.com/cuestiondetaninos">Instagram</a><a href="https://www.tiktok.com/@cuestiondetaninos">TikTok</a><a href="https://www.pinterest.com/cuestiondetaninos">Pinterest</a></p>
+  </div>
+</footer>
+<script src="comun.js"></script>
+<script>
+  // Al volver de Kit (?enviado=1) se muestra el aviso de «revisa tu correo».
+  (function () {
+    if (!/[?&]enviado=1/.test(location.search)) return;
+    document.getElementById("alta").style.display = "none";
+    document.getElementById("gracias").style.display = "block";
+  })();
+</script>
+</body>
+</html>
