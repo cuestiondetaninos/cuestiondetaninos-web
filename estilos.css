@@ -101,3 +101,27 @@ footer.pie p { margin: 6px 0; }
   header.cabecera .nombre { display: none; }
   nav a { margin-left: 12px; }
 }
+
+/* Buscador de vinos */
+.buscador { margin: 24px 0 0; }
+.buscador[hidden] { display: none; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.campo-busqueda input {
+  width: 100%; padding: 14px 20px; border-radius: 999px; font-size: 1.05rem; font-family: inherit;
+  background: var(--px-2); color: var(--blanco); border: 1px solid var(--amontillado);
+}
+.campo-busqueda input::placeholder { color: var(--texto-suave); opacity: .8; }
+.campo-busqueda input:focus { outline: 2px solid var(--manzanilla); outline-offset: 2px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 14px; }
+.filtros label { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amontillado); font-weight: 700; }
+.filtros select {
+  min-width: 150px; padding: 9px 12px; border-radius: 8px; font-family: inherit; font-size: .95rem;
+  background: var(--px-2); color: var(--blanco); border: 1px solid rgba(181, 116, 42, 0.5);
+}
+.filtros .limpiar { padding: 9px 16px; font-size: .9rem; }
+.filtros .limpiar[hidden] { display: none; }
+.contador { color: var(--texto-suave); font-size: .9rem; margin: 12px 0 0; }
+.tarjeta[hidden] { display: none; }
+.sin-resultados { color: var(--manzanilla); text-align: center; padding: 24px 0 48px; }
+.sin-resultados[hidden] { display: none; }
+@media (max-width: 600px) { .filtros label { flex: 1 1 45%; } .filtros select { min-width: 0; width: 100%; } }

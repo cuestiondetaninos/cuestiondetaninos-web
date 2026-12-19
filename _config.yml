@@ -1,0 +1,3 @@
+# Ajustes de GitHub Pages (Jekyll). Las fichas de vinos/ con «ficha: true» salen solas en el buscador de la portada.
+exclude:
+  - README.md

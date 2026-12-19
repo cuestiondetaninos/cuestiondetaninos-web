@@ -1,3 +1,6 @@
+---
+# La lista de vinos se crea sola con las fichas de la carpeta vinos/ (ver README)
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -44,19 +47,44 @@
 
 <h2 class="seccion" id="vinos">Los vinos de los vídeos</h2>
 <p class="entradilla">Cada vino que sale en el canal, con su ficha y dónde comprarlo.</p>
-<div class="vinos">
-  <article class="tarjeta">
-    <span class="tipo">Blanco · Reserva</span>
-    <h3>Suañé Blanco Reserva 2021</h3>
-    <p class="zona">Alonso &amp; Pedrajo · D.O.Ca. Rioja</p>
-    <p>El secreto de Rioja es blanco: viura y sauvignon blanc con más de un año en barrica usada.</p>
-    <p class="precio">28,50 € en Bodeboca</p>
+<div class="buscador" id="buscador" hidden>
+  <label class="campo-busqueda">
+    <span class="oculto">Buscar un vino</span>
+    <input type="search" id="busqueda" placeholder="Busca por nombre, bodega, uva o región…" autocomplete="off">
+  </label>
+  <div class="filtros">
+    <label><span>Tipo</span><select id="filtro-tipo"><option value="">Todos</option></select></label>
+    <label><span>Región</span><select id="filtro-region"><option value="">Todas</option></select></label>
+    <label><span>Precio</span><select id="filtro-precio">
+      <option value="">Cualquiera</option>
+      <option value="0-15">Menos de 15 €</option>
+      <option value="15-30">De 15 a 30 €</option>
+      <option value="30-60">De 30 a 60 €</option>
+      <option value="60-">Más de 60 €</option>
+    </select></label>
+    <button type="button" class="boton secundario limpiar" id="limpiar" hidden>Quitar filtros</button>
+  </div>
+  <p class="contador" id="contador" aria-live="polite"></p>
+</div>
+
+<div class="vinos" id="lista-vinos">
+{% assign fichas = site.pages | where: "ficha", true | sort: "fecha" | reverse %}
+{% for v in fichas %}
+  {% assign cent = v.precio | times: 100 | round %}{% assign euros = cent | divided_by: 100 %}{% assign cts = cent | modulo: 100 %}
+  <article class="tarjeta" data-tipo="{{ v.tipo | escape }}" data-region="{{ v.region | escape }}" data-precio="{{ v.precio }}" data-texto="{{ v.nombre | escape }} {{ v.bodega | escape }} {{ v.tipo | escape }} {{ v.estilo | escape }} {{ v.region | escape }} {{ v.denominacion | escape }} {{ v.uvas | escape }}">
+    <span class="tipo">{{ v.tipo }}{% if v.estilo %} · {{ v.estilo }}{% endif %}</span>
+    <h3>{{ v.nombre }}</h3>
+    <p class="zona">{{ v.bodega | escape }} · {{ v.denominacion | default: v.region }}</p>
+    <p>{{ v.resumen }}</p>
+    <p class="precio">{{ euros }},{% if cts < 10 %}0{% endif %}{{ cts }} € en Bodeboca</p>
     <div class="acciones">
-      <a class="boton secundario" href="vinos/suane-blanco-reserva.html">Ver ficha</a>
-      <a class="boton" href="https://www.bodeboca.com/vino/alonso-pedrajo-suane-blanco-reserva-2021" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar</a>
+      <a class="boton secundario" href="{{ v.url | remove_first: '/' }}">Ver ficha</a>
+      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar</a>
     </div>
   </article>
+{% endfor %}
 </div>
+<p class="sin-resultados" id="sin-resultados" hidden>No hay ningún vino que encaje. Prueba con otra palabra o quita algún filtro.</p>
 
 </main>
 <footer class="pie">
@@ -67,5 +95,6 @@
   </div>
 </footer>
 <script src="comun.js"></script>
+<script src="buscador.js"></script>
 </body>
 </html>
