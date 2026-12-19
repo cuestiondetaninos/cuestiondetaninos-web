@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómo pedir vino sin quedar mal · Cuestión de Taninos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --px: #2B160E; --px2: #3a2016; --amo: #B5742A; --manz: #EFE3B4;
+    --tinto: #7A1F2B; --crema: #FAF6EC; --linea: #e4d6bd;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Montserrat", sans-serif; color: var(--px); font-size: 9.1pt; line-height: 1.36;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pagina { width: 210mm; height: 297mm; background: var(--crema); position: relative; overflow: hidden;
+            page-break-after: always; display: flex; flex-direction: column; }
+  .pagina:last-child { page-break-after: auto; }
+
+  header.banda { background: var(--px); color: var(--crema); padding: 8mm 14mm 7mm; display: flex; gap: 8mm; align-items: center; }
+  header.banda img { width: 26mm; height: 26mm; flex: none; }
+  .etiqueta { display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: .18em; color: var(--px);
+              background: var(--amo); padding: 1mm 3mm; border-radius: 99px; text-transform: uppercase; }
+  h1 { font-family: "Playfair Display", serif; font-size: 25pt; line-height: 1.08; margin: 3mm 0 2mm; color: var(--crema); }
+  header.banda p { margin: 0; color: var(--manz); font-size: 10.5pt; }
+
+  header.mini { background: var(--px); color: var(--crema); padding: 6mm 14mm; display: flex; justify-content: space-between; align-items: center; }
+  header.mini span.t { font-family: "Playfair Display", serif; font-size: 13pt; }
+  header.mini span.p { color: var(--manz); font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
+
+  main { flex: 1; padding: 6mm 14mm 3mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 6mm; align-content: start; }
+  .bloque { background: #fff; border: 1px solid var(--linea); border-radius: 4mm; padding: 4mm 5mm 3.8mm; }
+  .bloque.ancho { grid-column: 1 / -1; }
+  .bloque h2 { font-family: "Playfair Display", serif; font-size: 14pt; margin: 0 0 2.5mm; display: flex; align-items: baseline; gap: 3mm; line-height: 1.15; }
+  .num { font-family: "Montserrat", sans-serif; font-weight: 700; color: var(--amo); font-size: 18pt; line-height: 1; }
+  ul { margin: 0; padding-left: 4.5mm; }
+  li { margin: 0 0 1.1mm; }
+  li::marker { color: var(--amo); }
+  b { font-weight: 700; }
+  .truco { margin-top: 2.5mm; background: var(--manz); border-radius: 2.5mm; padding: 2.5mm 3.5mm; font-size: 9pt; }
+  .truco b { color: var(--tinto); }
+
+  dl { margin: 0; display: grid; grid-template-columns: 31mm 1fr; gap: 1.6mm 3mm; }
+  dt { font-weight: 700; color: var(--tinto); }
+  dd { margin: 0; }
+
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .paso { border-left: 1.2mm solid var(--amo); padding: 0.5mm 0 0.5mm 3mm; }
+  .paso strong { display: block; font-size: 10.5pt; margin-bottom: 1mm; }
+  .frase-clave { font-family: "Playfair Display", serif; font-size: 11pt; color: var(--tinto); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--amo); padding: 0 2mm 1.5mm 0; }
+  td { border-top: 1px solid var(--linea); padding: 1.8mm 2mm 1.8mm 0; vertical-align: top; }
+  td.si { color: var(--tinto); font-weight: 700; white-space: nowrap; }
+  td.no { color: #6b5a4c; font-weight: 700; white-space: nowrap; }
+
+  .temps { display: grid; grid-template-columns: 1fr auto; gap: 1.4mm 4mm; margin-bottom: 2mm; }
+  .temps span:nth-child(even) { font-weight: 700; color: var(--tinto); text-align: right; }
+
+  .frases li { break-inside: avoid; list-style: none; margin-left: -4.5mm; padding: 1.6mm 0; border-top: 1px solid var(--linea); }
+  .frases li:first-child { border-top: 0; padding-top: 0; }
+  .frases q { font-family: "Playfair Display", serif; font-size: 10.5pt; color: var(--px); quotes: "«" "»"; }
+  .frases small { display: block; color: #6b5a4c; font-size: 8.3pt; }
+
+  .cierre { grid-column: 1 / -1; background: var(--px); color: var(--crema); border-radius: 4mm; padding: 5mm 6mm; display: flex; gap: 6mm; align-items: center; }
+  .cierre img { width: 20mm; height: 20mm; flex: none; }
+  .cierre p { margin: 0; }
+  .cierre .grande { font-family: "Playfair Display", serif; font-size: 13pt; margin-bottom: 1mm; }
+  .cierre .redes { color: var(--manz); font-size: 9pt; }
+
+  footer { padding: 0 14mm 7mm; font-size: 7.6pt; color: #6b5a4c; display: flex; justify-content: space-between; gap: 6mm; }
+  footer .oive { font-weight: 700; color: var(--px); }
+
+  @media screen {
+    body { background: #1c0e08; padding: 72px 12px 24px; overflow-x: hidden; }
+    .pagina { margin: 0 auto 24px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    .barra { position: fixed; top: 0; left: 0; right: 0; z-index: 5; background: var(--px); border-bottom: 1px solid var(--amo); display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; font-family: "Montserrat", sans-serif; }
+    .barra span { color: var(--manz); font-size: 14px; }
+    .barra button { background: var(--amo); color: var(--px); border: 0; border-radius: 999px; padding: 10px 18px; font: 700 15px "Montserrat", sans-serif; cursor: pointer; }
+  }
+  @media print { .barra { display: none; } body { background: none; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="barra"><span>Tu chuleta, lista para guardar o imprimir</span><button type="button" id="guardar">Guardar en PDF</button></div>
+<div class="escala" id="escala">
+
+<!-- ============ PÁGINA 1 ============ -->
+<section class="pagina">
+  <header class="banda">
+    <img src="img/logo.png" alt="Cuestión de Taninos">
+    <div>
+      <span class="etiqueta">Chuleta gratis</span>
+      <h1>Cómo pedir vino<br>sin quedar mal</h1>
+      <p>Todo lo que necesitas en la mesa de un restaurante, en dos páginas.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="bloque">
+      <h2><span class="num">1</span> Lee la carta en 30 segundos</h2>
+      <ul>
+        <li>Casi todas van <b>por tipos</b> (espumosos, blancos, rosados, tintos, generosos, dulces) y, dentro, <b>por zonas</b>.</li>
+        <li><b>Primero el presupuesto:</b> decide cuánto quieres gastar y quédate en esa franja.</li>
+        <li><b>Después, el tipo</b>, según lo que vais a comer.</li>
+        <li>Busca el apartado <b>«por copas»</b>: es la forma fácil de probar sin comprometerte a una botella.</li>
+      </ul>
+      <div class="truco"><b>Tranquilo:</b> el precio no dice si te va a gustar. Pedir dentro de tu presupuesto no es quedar mal.</div>
+    </div>
+
+    <div class="bloque">
+      <h2><span class="num">2</span> Pide ayuda con 3 datos</h2>
+      <p style="margin:0 0 2mm">Quien te atiende acierta mucho más si le das:</p>
+      <ul>
+        <li><b>Qué vais a comer.</b></li>
+        <li><b>Qué te suele gustar:</b> ligero o con cuerpo, afrutado o seco, con madera o sin ella.</li>
+        <li><b>Cuánto quieres gastar.</b></li>
+      </ul>
+      <div class="truco"><b>El truco del dedo:</b> señala un precio de la carta y di «algo por aquí». Quien te atiende lo entiende y el resto de la mesa ni se entera.</div>
+    </div>
+
+    <div class="bloque">
+      <h2><span class="num">3</span> ¿Copa o botella?</h2>
+      <ul>
+        <li>Una botella de 75 cl da <b>unas 5 copas</b>.</li>
+        <li>Haz la cuenta: <b>precio de la copa × copas que vais a pedir</b> en toda la mesa, y compáralo con la botella.</li>
+        <li>Si cada uno come algo distinto, las <b>copas</b> son lo más flexible: cada uno elige la suya.</li>
+      </ul>
+    </div>
+
+    <div class="bloque">
+      <h2><span class="num">4</span> Lo que dice la etiqueta</h2>
+      <dl>
+        <dt>Joven</dt><dd>Sin crianza o muy poca. Fruta fresca.</dd>
+        <dt>Crianza, Reserva, Gran Reserva</dt><dd>Tiempo mínimo de envejecimiento. En tintos, de menos a más: unos 2, 3 y 5 años entre barrica y botella.</dd>
+        <dt>Brut, Brut Nature</dt><dd>Espumosos secos: de poco a nada de azúcar.</dd>
+        <dt>Seco (espumoso)</dt><dd>¡Ojo! En espumosos, «seco» es <b>más dulce</b> que «brut».</dd>
+        <dt>Fino, Manzanilla</dt><dd>Jerez seco y ligero. Se toma muy frío.</dd>
+      </dl>
+    </div>
+
+    <div class="bloque ancho">
+      <h2><span class="num">5</span> Cuando te dan a probar el vino</h2>
+      <p style="margin:0 0 3mm">Ese sorbo no es para ver si te gusta. Sirve para una sola cosa: <b>comprobar que el vino está en buen estado</b>.</p>
+      <div class="pasos">
+        <div class="paso"><strong>1. Mira la botella</strong>Que sea el vino y el año que pediste.</div>
+        <div class="paso"><strong>2. Huele</strong>Si huele a cartón mojado, a humedad o a vinagre, algo va mal (mira la página 2).</div>
+        <div class="paso"><strong>3. Di una frase</strong><span class="frase-clave">«Está perfecto, gracias.»</span> Ni discursos ni gárgaras.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="oive">El vino solo se disfruta con moderación. No compartir con menores de 18 años.</span>
+    <span>cuestiondetaninos.com · 1/2</span>
+  </footer>
+</section>
+
+<!-- ============ PÁGINA 2 ============ -->
+<section class="pagina">
+  <header class="mini">
+    <span class="t">Cómo pedir vino sin quedar mal</span>
+    <span class="p">Cuestión de Taninos</span>
+  </header>
+
+  <main>
+    <div class="bloque ancho">
+      <h2><span class="num">6</span> Cuándo SÍ puedes devolver una botella</h2>
+      <table>
+        <tr><th style="width:38%">Si notas…</th><th style="width:27%">Qué le pasa</th><th>¿Se devuelve?</th></tr>
+        <tr><td>Olor a cartón mojado, humedad o sótano</td><td>Está «acorchado»</td><td class="si">Sí, pide otra botella</td></tr>
+        <tr><td>Olor a vinagre o a quitaesmalte</td><td>Está «picado»</td><td class="si">Sí</td></tr>
+        <tr><td>Un blanco joven de color marrón, que huele a manzana pasada</td><td>Está oxidado (en finos y amontillados es normal)</td><td class="si">Sí</td></tr>
+        <tr><td>Simplemente no es tu estilo</td><td>No es un defecto</td><td class="no">No. Pide consejo para la próxima</td></tr>
+      </table>
+      <div class="truco"><b>Cómo decirlo:</b> «Creo que este vino tiene un problema, ¿lo puedes probar?». Cualquier buen restaurante lo cambia sin discutir.</div>
+    </div>
+
+    <div class="bloque">
+      <h2><span class="num">7</span> ¿Está caliente? Pide hielo</h2>
+      <div class="temps">
+        <span>Espumosos y blancos jóvenes</span><span>6–10 °C</span>
+        <span>Fino y manzanilla</span><span>7–9 °C</span>
+        <span>Blancos con barrica y rosados</span><span>10–12 °C</span>
+        <span>Tintos</span><span>14–18 °C</span>
+      </div>
+      <div class="truco"><b>Un tinto a 24 °C sabe peor.</b> Pide una cubitera con agua y hielo cinco minutos. No es de novato, es de saber.</div>
+    </div>
+
+    <div class="bloque">
+      <h2><span class="num">8</span> ¿Puedo llevar mi vino?</h2>
+      <ul>
+        <li>Algunos restaurantes lo permiten y cobran un precio por botella: es el <b>descorche</b>.</li>
+        <li><b>Pregunta al reservar</b>, no al llegar.</li>
+        <li>No lleves un vino que ya esté en su carta.</li>
+      </ul>
+    </div>
+
+    <div class="bloque ancho">
+      <h2><span class="num">9</span> Cinco frases que siempre funcionan</h2>
+      <ul class="frases" style="columns:2; column-gap:8mm">
+        <li><q>¿Qué me recomiendas con esto?</q><small>Deja que quien te atiende haga su trabajo.</small></li>
+        <li><q>Busco algo fresco y ligero.</q><small>O «con más cuerpo». Con eso ya sabe por dónde ir.</small></li>
+        <li><q>Algo por aquí.</q><small>Señalando un precio de la carta.</small></li>
+        <li><q>¿Nos lo podrías enfriar un poco?</q><small>Para cualquier vino que llegue caliente.</small></li>
+        <li><q>Está perfecto, gracias.</q><small>Lo único que hay que decir después de probarlo.</small></li>
+      </ul>
+    </div>
+
+    <div class="cierre">
+      <img src="img/logo.png" alt="">
+      <div>
+        <p class="grande">Esto es Cuestión de Taninos.</p>
+        <p>Cada semana, un vino contado en tres capítulos: en el restaurante, una curiosidad y la reseña. Vino sin rodeos, por alguien con el certificado WSET 3.</p>
+        <p class="redes">@cuestiondetaninos en YouTube, Instagram, TikTok y Pinterest · cuestiondetaninos.com</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="oive">El vino solo se disfruta con moderación. No compartir con menores de 18 años.</span>
+    <span>© 2026 Cuestión de Taninos · 2/2</span>
+  </footer>
+</section>
+
+</div>
+<script>
+  document.getElementById("guardar").addEventListener("click", function () { window.print(); });
+  // En el móvil, encoge las páginas A4 para que quepan en la pantalla.
+  function ajustar() {
+    var f = Math.min(1, (window.innerWidth - 24) / 794);
+    document.getElementById("escala").style.zoom = f < 1 ? f : "";
+  }
+  window.addEventListener("resize", ajustar); ajustar();
+</script>
+</body>
+</html>
