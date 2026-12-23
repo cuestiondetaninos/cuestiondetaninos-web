@@ -58,7 +58,7 @@
     <p>{{ v.resumen }}</p>
     <div class="acciones">
       <a class="boton secundario" href="{{ v.url | remove_first: '/' }}">Ver ficha</a>
-      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>
+      {% if site.bodeboca_activo %}<a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>{% endif %}
       {% if v.decantalo %}<a class="boton" href="{{ v.decantalo | escape }}" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>{% endif %}
     </div>
   </article>
@@ -90,17 +90,17 @@
 <div class="vinos" id="lista-vinos">
 {% assign fichas = site.pages | where: "ficha", true | sort: "fecha" | reverse %}
 {% for v in fichas %}
-  {% assign cent = v.precio | times: 100 | round %}{% assign euros = cent | divided_by: 100 %}{% assign cts = cent | modulo: 100 %}
-  <article class="tarjeta" data-tipo="{{ v.tipo | escape }}" data-region="{{ v.region | escape }}" data-precio="{{ v.precio }}" data-texto="{{ v.nombre | escape }} {{ v.bodega | escape }} {{ v.tipo | escape }} {{ v.estilo | escape }} {{ v.region | escape }} {{ v.denominacion | escape }} {{ v.uvas | escape }}">
+  {% if site.bodeboca_activo %}{% assign p = v.precio %}{% else %}{% assign p = v.precio_decantalo | default: v.precio %}{% endif %}{% assign cent = p | times: 100 | round %}{% assign euros = cent | divided_by: 100 %}{% assign cts = cent | modulo: 100 %}
+  <article class="tarjeta" data-tipo="{{ v.tipo | escape }}" data-region="{{ v.region | escape }}" data-precio="{{ p }}" data-texto="{{ v.nombre | escape }} {{ v.bodega | escape }} {{ v.tipo | escape }} {{ v.estilo | escape }} {{ v.region | escape }} {{ v.denominacion | escape }} {{ v.uvas | escape }}">
     <span class="tipo">{{ v.tipo }}{% if v.estilo %} · {{ v.estilo }}{% endif %}</span>
     <h3>{{ v.nombre }}</h3>
     <p class="zona">{{ v.bodega | escape }} · {{ v.denominacion | default: v.region }}</p>
     <p>{{ v.resumen }}</p>
-    <p class="precio">{{ euros }},{% if cts < 10 %}0{% endif %}{{ cts }} € en Bodeboca{% if v.decantalo %} · también en Decántalo{% endif %}</p>
+    <p class="precio">{{ euros }},{% if cts < 10 %}0{% endif %}{{ cts }} € {% if site.bodeboca_activo %}en Bodeboca{% if v.decantalo %} · también en Decántalo{% endif %}{% else %}en Decántalo{% endif %}</p>
     <div class="acciones">
       <a class="boton secundario" href="{{ v.url | remove_first: '/' }}">Ver ficha</a>
-      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Bodeboca</a>
-      {% if v.decantalo %}<a class="boton" href="{{ v.decantalo | escape }}" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Decántalo</a>{% endif %}
+      {% if site.bodeboca_activo %}<a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Bodeboca</a>{% endif %}
+      {% if v.decantalo %}<a class="boton" href="{{ v.decantalo | escape }}" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>{% endif %}
     </div>
   </article>
 {% endfor %}

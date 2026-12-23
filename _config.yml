@@ -1,3 +1,5 @@
 # Ajustes de GitHub Pages (Jekyll). Las fichas de vinos/ con «ficha: true» salen solas en el buscador de la portada.
 exclude:
   - README.md
+# Botones de Bodeboca: ocultos (false) hasta que TradeTracker/Bodeboca aprueben el afiliado. Para volver a ponerlos en toda la web, cambiar a true.
+bodeboca_activo: false
