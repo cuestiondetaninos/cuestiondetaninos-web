@@ -125,3 +125,14 @@ footer.pie p { margin: 6px 0; }
 .sin-resultados { color: var(--manzanilla); text-align: center; padding: 24px 0 48px; }
 .sin-resultados[hidden] { display: none; }
 @media (max-width: 600px) { .filtros label { flex: 1 1 45%; } .filtros select { min-width: 0; width: 100%; } }
+
+/* El vino de la semana y botones de compra */
+.vino-semana[hidden], .destacado[hidden] { display: none; }
+.destacado {
+  background: var(--px-2); border: 2px solid var(--amontillado); border-radius: 14px;
+  padding: 28px; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 8px;
+}
+.destacado h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.8rem; margin: 0; }
+.destacado .zona { color: var(--manzanilla); margin: 0; }
+.destacado p { margin: 0; }
+.destacado .acciones, .compra .acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }

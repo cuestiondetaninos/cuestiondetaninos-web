@@ -46,6 +46,25 @@
   </div>
 </section>
 
+<!-- El vino de la semana: cada ficha con «semana: AAAA-MM-DD» (el lunes de su semana) sale aquí esa semana. Cambia solo cada lunes (semana.js). -->
+<section class="vino-semana" id="vino-semana" hidden>
+  <h2 class="seccion">El vino de esta semana</h2>
+{% assign semanales = site.pages | where: "ficha", true | where_exp: "p", "p.semana" %}
+{% for v in semanales %}
+  <article class="destacado" data-semana="{{ v.semana | date: '%Y-%m-%d' }}" hidden>
+    <span class="tipo">{{ v.tipo }}{% if v.estilo %} · {{ v.estilo }}{% endif %}</span>
+    <h3>{{ v.nombre }}</h3>
+    <p class="zona">{{ v.bodega | escape }} · {{ v.denominacion | default: v.region }}</p>
+    <p>{{ v.resumen }}</p>
+    <div class="acciones">
+      <a class="boton secundario" href="{{ v.url | remove_first: '/' }}">Ver ficha</a>
+      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>
+      {% if v.decantalo %}<a class="boton" href="{{ v.decantalo | escape }}" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>{% endif %}
+    </div>
+  </article>
+{% endfor %}
+</section>
+
 <h2 class="seccion" id="vinos">Los vinos de los vídeos</h2>
 <p class="entradilla">Cada vino que sale en el canal, con su ficha y dónde comprarlo.</p>
 <div class="buscador" id="buscador" hidden>
@@ -77,10 +96,11 @@
     <h3>{{ v.nombre }}</h3>
     <p class="zona">{{ v.bodega | escape }} · {{ v.denominacion | default: v.region }}</p>
     <p>{{ v.resumen }}</p>
-    <p class="precio">{{ euros }},{% if cts < 10 %}0{% endif %}{{ cts }} € en Bodeboca</p>
+    <p class="precio">{{ euros }},{% if cts < 10 %}0{% endif %}{{ cts }} € en Bodeboca{% if v.decantalo %} · también en Decántalo{% endif %}</p>
     <div class="acciones">
       <a class="boton secundario" href="{{ v.url | remove_first: '/' }}">Ver ficha</a>
-      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar</a>
+      <a class="boton" href="{{ v.enlace }}" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Bodeboca</a>
+      {% if v.decantalo %}<a class="boton" href="{{ v.decantalo | escape }}" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Decántalo</a>{% endif %}
     </div>
   </article>
 {% endfor %}
@@ -96,6 +116,7 @@
   </div>
 </footer>
 <script src="comun.js"></script>
+<script src="semana.js"></script>
 <script src="buscador.js"></script>
 </body>
 </html>
