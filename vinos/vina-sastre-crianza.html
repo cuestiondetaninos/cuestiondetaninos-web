@@ -68,10 +68,12 @@ fecha: 2026-12-23
   <!-- <iframe class="video" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Viña Sastre Crianza 2023 en Cuestión de Taninos" allowfullscreen></iframe> -->
 
   <div class="compra">
-    <p class="precio">Desde 22,00 €</p>
+    {% if site.bodeboca_activo %}<p class="precio">Desde 22,00 €</p>
     <p>Bodeboca: 22,60 €. Decántalo: 22,00 €. Precios del 23/12/2026, IVA incluido; pueden cambiar.</p>
+    {% else %}<p class="precio">22,00 €</p>
+    <p>Precio en Decántalo el 23/12/2026, IVA incluido; puede cambiar.</p>{% endif %}
     <div class="acciones">
-      <a class="boton" href="https://www.bodeboca.com/vino/vina-sastre-crianza-2023" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>
+      {% if site.bodeboca_activo %}<a class="boton" href="https://www.bodeboca.com/vino/vina-sastre-crianza-2023" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>{% endif %}
       <a class="boton" href="https://bdt9.net/c/?si=18645&amp;li=1802463&amp;wi=463729&amp;ws=&amp;dl=es%2Fes%2Fvina-sastre-crianza.html" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>
     </div>
   </div>

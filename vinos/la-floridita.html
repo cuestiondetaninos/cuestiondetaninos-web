@@ -69,10 +69,12 @@ fecha: 2026-12-21
   <!-- <iframe class="video" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="La Floridita en Cuestión de Taninos" allowfullscreen></iframe> -->
 
   <div class="compra">
-    <p class="precio">Desde 18,10 €</p>
+    {% if site.bodeboca_activo %}<p class="precio">Desde 18,10 €</p>
     <p>Bodeboca: 18,10 € el 21/12/2026. Decántalo: 18,10 € el 23/12/2026. IVA incluido; los precios pueden cambiar.</p>
+    {% else %}<p class="precio">18,10 €</p>
+    <p>Precio en Decántalo el 23/12/2026, IVA incluido; puede cambiar.</p>{% endif %}
     <div class="acciones">
-      <a class="boton" href="https://www.bodeboca.com/vino/suertes-marques-floridita-2025" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>
+      {% if site.bodeboca_activo %}<a class="boton" href="https://www.bodeboca.com/vino/suertes-marques-floridita-2025" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>{% endif %}
       <a class="boton" href="https://bdt9.net/c/?si=18645&amp;li=1802463&amp;wi=463729&amp;ws=&amp;dl=es%2Fes%2Fsuertes-del-marques-la-floridita.html" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>
     </div>
   </div>

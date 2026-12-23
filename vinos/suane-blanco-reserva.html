@@ -68,10 +68,12 @@ fecha: 2026-12-18
   <!-- <iframe class="video" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Suañé Blanco Reserva en Cuestión de Taninos" allowfullscreen></iframe> -->
 
   <div class="compra">
-    <p class="precio">Desde 26,95 €</p>
+    {% if site.bodeboca_activo %}<p class="precio">Desde 26,95 €</p>
     <p>Bodeboca: 28,50 € el 18/12/2026. Decántalo: 26,95 € el 23/12/2026. IVA incluido; los precios pueden cambiar.</p>
+    {% else %}<p class="precio">26,95 €</p>
+    <p>Precio en Decántalo el 23/12/2026, IVA incluido; puede cambiar.</p>{% endif %}
     <div class="acciones">
-      <a class="boton" href="https://www.bodeboca.com/vino/suane-reserva-blanco-2021" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>
+      {% if site.bodeboca_activo %}<a class="boton" href="https://www.bodeboca.com/vino/suane-reserva-blanco-2021" rel="sponsored noopener" target="_blank" data-afiliado="bodeboca">Comprar en Bodeboca</a>{% endif %}
       <a class="boton" href="https://bdt9.net/c/?si=18645&amp;li=1802463&amp;wi=463729&amp;ws=&amp;dl=es%2Fes%2Fsuane-blanco-reserva.html" rel="sponsored noopener" target="_blank" data-afiliado="decantalo">Comprar en Decántalo</a>
     </div>
   </div>
